@@ -343,7 +343,6 @@ export async function getRecommendedQuestions(params: RecommendedParams) {
 
     // Get distinct tag IDs from user's interactions
     const distinctUserTagIds = [
-      // @ts-expect-error - downlevelIteration is not enabled for Set spreading
       ...new Set(userTags.map((tag: { _id: string }) => tag._id)),
     ];
 

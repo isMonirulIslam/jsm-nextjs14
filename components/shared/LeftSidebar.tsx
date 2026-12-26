@@ -1,6 +1,6 @@
 "use client";
 import { sidebarLinks } from "@/constants/indesx";
-import { SignedOut, useAuth } from "@clerk/nextjs";
+import { Show, useAuth } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,7 +49,7 @@ const LeftSidebar = () => {
           );
         })}
       </div>
-      <SignedOut>
+      <Show when="signed-out">
         <div className="flex flex-col gap-3">
           <Link href="/sign-in">
             <Button className="small-medium btn-secondary min-h-[41px] w-full rounded-lg px-4 py-3 shadow-none">
@@ -80,7 +80,7 @@ const LeftSidebar = () => {
             </Button>
           </Link>
         </div>
-      </SignedOut>
+      </Show>
     </section>
   );
 };

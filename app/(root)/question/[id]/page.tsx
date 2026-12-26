@@ -15,7 +15,7 @@ import React from "react";
 
 const Question = async ({ params, searchParams }: URLProps) => {
 
-  const {id} = params;
+  const { id } = await params;
   const { filter, page } = await searchParams;
 
   const { userId: clerkId } = await auth();
