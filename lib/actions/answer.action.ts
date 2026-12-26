@@ -75,12 +75,12 @@ export const getAnswers = async (params: GetAnswersParams) => {
         break;
     }
 
-    const answers = (await Answer.find({ questionId })
+    const answers = (await Answer.find({ question: questionId })
       .populate("author", "_id clerkId name picture")
       .sort(sortOptions)
       .skip(skipAmount)
       .limit(pageSize)) as unknown as PopulatedAnswer[];
-    const totalAnswers = await Answer.countDocuments({ questionId });
+    const totalAnswers = await Answer.countDocuments({ question: questionId });
     const isNextAnswers = totalAnswers > skipAmount + answers.length;
     return { answers, isNextAnswers };
   } catch (error) {
@@ -142,7 +142,7 @@ export async function downvoteAnswer(params: AnswerVoteParams) {
     let updateQuery = {};
 
     if (hasDownvoted) {
-      updateQuery = { $pull: { downvote: userId } };
+      updateQuery = { $pull: { downvotes: userId } };
     } else if (hasUpvoted) {
       updateQuery = {
         $pull: { upvotes: userId },
