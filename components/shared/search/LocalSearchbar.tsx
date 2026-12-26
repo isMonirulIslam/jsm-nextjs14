@@ -28,6 +28,10 @@ const LocalSearchBar = ({
   const [search, setSearch] = useState(query || "");
 
   useEffect(() => {
+    // The URL already matches the input. Pushing anyway would change
+    // searchParams, rerun this effect and loop.
+    if (search === (query || "")) return;
+
     const delayDebounceFn = setTimeout(() => {
       if (search) {
         const newUrl = formUrlQuery({
