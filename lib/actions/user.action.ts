@@ -1,9 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import User from "../database/user.model";
+import User, { IUser } from "../database/user.model";
 import { connectToDatabase } from "../mongoose";
-import { FilterQuery } from "mongoose";
+import { QueryFilter } from "mongoose";
 import {
   CreateUserParams,
   DeleteUserParams,
@@ -14,7 +14,7 @@ import {
   ToggleSaveQuestionParams,
   UpdateUserParams,
 } from "./shared.types";
-import Question from "../database/question.model";
+import Question, { IQuestion } from "../database/question.model";
 import Tag from "../database/tag.model";
 import Answer, { IAnswer } from "../database/answer.model";
 import { BadgeCriteriaType } from "@/types";
@@ -102,7 +102,7 @@ export const getAllUsers = async (params: GetAllUsersParams) => {
 
     const skipAmount = (page - 1) * pageSize;
 
-    const query: FilterQuery<typeof User> = {};
+    const query: QueryFilter<IUser> = {};
 
     if (query) {
       query.$or = [
@@ -184,7 +184,7 @@ export const getSavedQuestions = async (params: GetSavedQuestionsParams) => {
     const { clerkId, filter, searchQuery, page = 1, pageSize = 1 } = params;
 
     const skipAmount = (page - 1) * pageSize;
-    const query: FilterQuery<typeof Question> = searchQuery
+    const query: QueryFilter<IQuestion> = searchQuery
       ? { title: { $regex: new RegExp(searchQuery, "i") } }
       : {};
 

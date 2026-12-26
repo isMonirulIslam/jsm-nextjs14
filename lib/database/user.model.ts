@@ -1,4 +1,4 @@
-import { Schema, models, model, Document, Model } from "mongoose";
+import { Schema, models, model, Document, Model, Types } from "mongoose";
 
 // Define the IUser interface based on the Document from Mongoose
 export interface IUser extends Document {
@@ -12,7 +12,7 @@ export interface IUser extends Document {
   location?: string;
   portfolioWebsite?: string;
   reputation: number;
-  saved: Schema.Types.ObjectId[];
+  saved: Types.ObjectId[];
   joinedAt: Date;
 }
 

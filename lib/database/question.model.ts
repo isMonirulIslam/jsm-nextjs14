@@ -1,14 +1,14 @@
-import { Schema, models, model, Document, Model } from "mongoose";
+import { Schema, models, model, Document, Model, Types } from "mongoose";
 
 export interface IQuestion extends Document {
   title: string;
   content: string;
-  tags: Schema.Types.ObjectId[];
+  tags: Types.ObjectId[];
   views: number;
-  upvotes: Schema.Types.ObjectId[];
-  downvotes: Schema.Types.ObjectId[];
-  author: Schema.Types.ObjectId;
-  answers: Schema.Types.ObjectId[];
+  upvotes: Types.ObjectId[];
+  downvotes: Types.ObjectId[];
+  author: Types.ObjectId;
+  answers: Types.ObjectId[];
   createdAt: Date;
 }
 

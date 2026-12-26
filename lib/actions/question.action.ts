@@ -16,7 +16,7 @@ import {
 } from "./shared.types";
 import Answer from "../database/answer.model";
 import Interaction from "../database/interaction.model";
-import { FilterQuery } from "mongoose";
+import { QueryFilter } from "mongoose";
 
 export type PopulatedQuestion = Omit<IQuestion, "tags" | "author" | "_id"> & {
   _id: string;
@@ -32,7 +32,7 @@ export const getQuestions = async (params: GetQuestionsParams) => {
     // Calculcate the number of posts to skip based on the page number and page size
     const skipAmount = (page - 1) * pageSize;
 
-    const query: FilterQuery<typeof Question> = {};
+    const query: QueryFilter<IQuestion> = {};
 
     if (searchQuery) {
       query.$or = [
@@ -206,7 +206,7 @@ export async function downvoteQuestion(params: QuestionVoteParams) {
     let updateQuery = {};
 
     if (hasDownvoted) {
-      updateQuery = { $pull: { downvote: userId } };
+      updateQuery = { $pull: { downvotes: userId } };
     } else if (hasUpvoted) {
       updateQuery = {
         $pull: { upvotes: userId },
@@ -346,7 +346,7 @@ export async function getRecommendedQuestions(params: RecommendedParams) {
       ...new Set(userTags.map((tag: { _id: string }) => tag._id)),
     ];
 
-    const query: FilterQuery<typeof Question> = {
+    const query: QueryFilter<IQuestion> = {
       $and: [
         { tags: { $in: distinctUserTagIds } }, // Questions with user's tags
         { author: { $ne: user._id } }, // Exclude user's own questions
