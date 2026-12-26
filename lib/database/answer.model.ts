@@ -1,11 +1,11 @@
-import { Schema, models, model, Document, Model } from "mongoose";
+import { Schema, models, model, Document, Model, Types } from "mongoose";
 
 export interface IAnswer extends Document {
-  author: Schema.Types.ObjectId;
-  question: Schema.Types.ObjectId;
+  author: Types.ObjectId;
+  question: Types.ObjectId;
   content: string;
-  upvotes: Schema.Types.ObjectId[];
-  downvotes: Schema.Types.ObjectId[];
+  upvotes: Types.ObjectId[];
+  downvotes: Types.ObjectId[];
   createdAt: Date;
 }
 

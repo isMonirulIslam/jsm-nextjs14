@@ -1,5 +1,5 @@
 "use server";
-import { FilterQuery } from "mongoose";
+import { QueryFilter } from "mongoose";
 import Question from "../database/question.model";
 import Tag, { ITag } from "../database/tag.model";
 import User from "../database/user.model";
@@ -42,7 +42,7 @@ export const getAllTags = async (params: GetAllTagsParams) => {
     const { searchQuery, filter, page = 1, pageSize =5 } = params;
     const skipAmount = (page - 1) * pageSize;
 
-    const query: FilterQuery<typeof Tag> = {};
+    const query: QueryFilter<ITag> = {};
     if (query) {
       query.$or = [
         {
@@ -92,7 +92,7 @@ export async function getQuestionsByTagId(params: GetQuestionsByTagIdParams) {
 
     const skipAmount = (page - 1) * pageSize;
 
-    const tagFilter: FilterQuery<ITag> = { _id: tagId };
+    const tagFilter: QueryFilter<ITag> = { _id: tagId };
 
     const tag = (await Tag.findOne(tagFilter).populate({
       path: "questions",

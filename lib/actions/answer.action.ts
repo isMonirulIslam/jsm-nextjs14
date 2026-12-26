@@ -34,7 +34,7 @@ export const createAnswer = async (params: CreateAnswerParams) => {
     // TODO: Add Interaction..
     await Interaction.create({
       user: author,
-      type: "answer",
+      action: "answer",
       question,
       answer: answer._id,
       tags: questionObject.tags,

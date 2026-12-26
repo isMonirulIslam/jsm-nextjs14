@@ -1,15 +1,15 @@
-import { Schema, model, models, Document, Model } from "mongoose";
+import { Schema, model, models, Document, Model, Types } from "mongoose";
 import User from "./user.model";
 import Question from "./question.model";
 import Answer from "./answer.model";
 import Tag from "./tag.model";
 
 export interface IInteraction extends Document {
-  user: Schema.Types.ObjectId; // Reference to user
+  user: Types.ObjectId; // Reference to user
   action: string;
-  question: Schema.Types.ObjectId; // Reference to question
-  answer: Schema.Types.ObjectId; // Reference to answer
-  tags: Schema.Types.ObjectId[]; // Reference to tag
+  question: Types.ObjectId; // Reference to question
+  answer: Types.ObjectId; // Reference to answer
+  tags: Types.ObjectId[]; // Reference to tag
   createdAt: Date;
 }
 
