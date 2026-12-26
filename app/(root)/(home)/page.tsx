@@ -17,11 +17,11 @@ import React from "react";
 
 const Home = async ({ searchParams }: SearchParamsProps) => {
 
-  const { userId } = await await auth();
+  const { userId } = await auth();
 
   const { filter, q, page } = await searchParams;
 
-  let result: any;
+  let result: Awaited<ReturnType<typeof getQuestions>>;
 
   if (filter === "recommended") {
     if (userId) {

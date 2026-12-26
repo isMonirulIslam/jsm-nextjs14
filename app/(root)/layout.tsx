@@ -4,6 +4,9 @@ import LeftSidebar from "../../components/shared/LeftSidebar";
 import RightSidebar from "@/components/shared/RightSidebar";
 import { Toaster } from "@/components/ui/toaster";
 
+// Every page here shows live database content, so render per request.
+export const dynamic = "force-dynamic";
+
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <main className="background-light850_dark100 relative">

@@ -12,7 +12,7 @@ const GlobalSearch = () => {
   const searchParams = useSearchParams();
   const searchContainerRef = useRef<HTMLDivElement>(null);
 
-  const query = searchParams.get("q");
+  const query = searchParams.get("global");
 
   const [search, setSearch] = useState(query || "");
   const [isOpen, setIsOpen] = useState(false);
@@ -45,6 +45,10 @@ const GlobalSearch = () => {
   }, []);
 
   useEffect(() => {
+    // The URL already matches the input. Pushing anyway would change
+    // searchParams, rerun this effect and loop.
+    if (search === (query || "")) return;
+
     const delayDebounceFn = setTimeout(() => {
       if (search) {
         const newUrl = formUrlQuery({
@@ -54,7 +58,7 @@ const GlobalSearch = () => {
         });
         router.push(newUrl, { scroll: false });
       } else {
-        if (query) {
+        if (query !== null) {
           const newUrl = removeKeysFromQuery({
             params: searchParams.toString(),
             keysToRemove: ["global", "type"],
